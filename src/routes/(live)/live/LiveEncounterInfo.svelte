@@ -1,5 +1,12 @@
 <script lang="ts">
-  import { openMostRecentEncounter, openUrl, resetRequest, saveRequest, toggleMeterPause } from "#lib/api.ts";
+  import {
+    openMostRecentEncounter,
+    openUrl,
+    resetRequest,
+    saveRequest,
+    setClickthrough,
+    toggleMeterPause
+  } from "#lib/api.ts";
   import LiveShareButton from "#lib/components/LiveShareButton.svelte";
   import QuickTooltip from "#lib/components/QuickTooltip.svelte";
   import type { EncounterState } from "#lib/encounter.svelte.js";
@@ -209,7 +216,7 @@
       <button
         use:melt={$item}
         class="group flex items-center justify-between gap-2"
-        onclick={() => appWindow.setIgnoreCursorEvents(true)}
+        onclick={() => setClickthrough(true)}
       >
         <p class="group-hover:text-accent-500/80">Clickthrough</p>
         <IconPointer class="size-5 group-hover:text-accent-500/80" />

@@ -2,7 +2,7 @@ use anyhow::Context;
 use error::*;
 use log::*;
 use tauri::ipc::Invoke;
-use tauri::{AppHandle, Emitter, Manager, State, command, generate_handler};
+use tauri::{AppHandle, Emitter, Manager, State, WebviewWindow, command, generate_handler};
 use tauri_plugin_updater::UpdaterExt;
 use window_vibrancy::{apply_blur, clear_blur};
 
@@ -46,6 +46,7 @@ pub fn generate_handlers() -> Box<dyn Fn(Invoke) -> bool + Send + Sync> {
         enable_aot,
         disable_aot,
         set_clickthrough,
+        set_window_clickthrough,
         optimize_database,
         check_start_on_boot,
         set_start_on_boot,
@@ -493,8 +494,16 @@ pub fn disable_aot(app_handle: AppHandle) -> Result<()> {
 #[command]
 pub fn set_clickthrough(app_handle: AppHandle, set: bool) -> Result<()> {
     if let Some(meter_window) = app_handle.get_meter_window() {
-        meter_window.set_ignore_cursor_events(set)?;
+        crate::ui::set_window_clickthrough(&meter_window, set)?;
     }
+
+    Ok(())
+}
+
+/// Toggles clickthrough on the window that invoked the command.
+#[command]
+pub fn set_window_clickthrough(window: WebviewWindow, set: bool) -> Result<()> {
+    crate::ui::set_window_clickthrough(&window, set)?;
 
     Ok(())
 }

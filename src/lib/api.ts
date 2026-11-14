@@ -52,6 +52,9 @@ export const toggleEncounterFavorite = (id: number): Promise<boolean> => invoke(
 
 export const setClickthrough = (set: boolean): Promise<void> => invoke("set_clickthrough", { set });
 
+// toggles clickthrough on the calling window
+export const setWindowClickthrough = (set: boolean): Promise<void> => invoke("set_window_clickthrough", { set });
+
 export const saveSettings = (settings: AppSettings): Promise<void> => invoke("save_settings", { settings });
 
 export const getSettings = (): Promise<AppSettings> => invoke("get_settings");

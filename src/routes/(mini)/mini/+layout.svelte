@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { setWindowClickthrough } from "#lib/api.ts";
   import { settings } from "#lib/stores.svelte.ts";
   import { setup } from "#lib/utils/setup.ts";
-  import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
   import { onMount } from "svelte";
 
   let { children }: { children?: import("svelte").Snippet } = $props();
@@ -11,12 +11,7 @@
   });
 
   $effect(() => {
-    const appWindow = getCurrentWebviewWindow();
-    if (settings.app.general.miniEdit) {
-      appWindow.setIgnoreCursorEvents(false);
-    } else {
-      appWindow.setIgnoreCursorEvents(true);
-    }
+    setWindowClickthrough(!settings.app.general.miniEdit);
   });
 </script>
 
